@@ -1,0 +1,69 @@
+.navbar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 900px;
+  width: fit-content;
+  padding: 6px 6px;
+
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  background-color: rgba(25, 27, 31, 0.85); /* #191B1F with opacity for blur */
+  backdrop-filter: blur(12px); /* Glassmorphism blur */
+  border: 1px solid var(--border); /* #303238 */
+  border-radius: 9999px; /* Full pill curvature */
+  padding: 10px 24px;
+}
+
+.brand-label {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-text);
+  text-decoration: none;
+  transition: color var(--transition-fast); /* 200ms */
+}
+.brand-label:hover {
+  color: var(--accent);
+}
+.accent-dot {
+  color: var(--accent);
+  transition: color var(--transition-fast);
+}
+
+.brand-label:hover .accent-dot {
+  color: var(--accent-hover);
+}
+.navlink-container {
+  display: flex;
+  gap: 6px;
+}
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  position: relative;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
+}
+/* Subtle active indicator dot below the link */
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent);
+  border-radius: 50%;
+}
