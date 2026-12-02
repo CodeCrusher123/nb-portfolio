@@ -1,0 +1,29 @@
+:root {
+  /* Backgrounds */
+  --bg: #101113;
+  --surface: #191b1f;
+  --surface-elevated: #25272d;
+
+  /* Typography */
+  --text-primary: #f2f0eb;
+  --text-secondary: #92959b;
+
+  /* Accent */
+  --accent: #d49a62;
+  --accent-hover: #b77a48;
+
+  /* Borders */
+  --border: #303238;
+
+  /* Layout */
+  --content-width: 1440px;
+  --page-padding: 48px;
+
+  /* Spacing */
+  --section-gap: 100px;
+  --card-radius: 20px;
+
+  /* Motion */
+  --transition-fast: 200ms ease;
+  --transition-normal: 300ms ease;
+}
