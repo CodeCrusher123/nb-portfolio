@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
+import { motion } from "motion/react";
 import "../../styles/Navbar.css";
 
 const navLinks = [
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
-  { label: "Tech Stack", href: "#tech-stack" },
+  { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -31,7 +32,18 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="navbar-header">
+    <motion.header
+      className="navbar-header"
+      whileHover={{ scale: 1.04 }}
+      whileTap={{ scale: 0.98 }}
+      initial={{ x: "-50%" }}
+      animate={{ x: "-50%" }}
+      transition={{
+        type: "spring",
+        stiffness: 400,
+        damping: 25,
+      }}
+    >
       <div className="brand">
         <a href="#hero" className="brand-label">
           NB<span className="accent-dot">.</span>
@@ -63,6 +75,6 @@ export function Navbar() {
           Resume
         </a>
       </div>
-    </header>
+    </motion.header>
   );
 }

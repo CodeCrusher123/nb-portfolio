@@ -1,4 +1,5 @@
 import { Navbar } from "./components/Navbar/Navbar";
+import { HeroSection } from "./sections/Hero/HeroSection";
 
 function App() {
   return (
@@ -6,9 +7,7 @@ function App() {
       <Navbar />
 
       <main>
-        <section id="hero" style={{ minHeight: "100vh", paddingTop: "120px" }}>
-          <h1>Hero Section</h1>
-        </section>
+        <HeroSection />
 
         <section id="work" style={{ minHeight: "100vh" }}>
           <h2>Work Section</h2>
