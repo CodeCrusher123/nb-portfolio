@@ -1,72 +1,66 @@
-export type GridSpan = "featured" | "tall" | "wide" | "standard";
+export type BentoSpan = "wide" | "tall" | "standard";
 
 export interface Project {
   id: string;
   title: string;
+  tagline: string;
   description: string;
   techStack: string[];
-  githubUrl?: string;
+  repoUrl: string;
   liveUrl?: string;
-  featuredImage?: string;
-  gridSpan: GridSpan;
-  category: "Full-Stack" | "React & TS" | "Node & CLI" | "Vanilla Web";
+  span: BentoSpan;
+  featured?: boolean;
+  highlights?: string[];
 }
 
-export const projectsData: Project[] = [
+export const PROJECTS: Project[] = [
   {
     id: "ledger-pulse",
     title: "LedgerPulse",
+    tagline: "Full-stack personal finance and monthly budget tracker",
     description:
-      "Full-stack personal finance tracker featuring integer-cent precision accounting, multi-account analytics, and interactive category budgets.",
+      "Relational expense and account manager built with integer-cent arithmetic, category budgets, and interactive spending breakdowns.",
     techStack: ["React", "TypeScript", "Zustand", "Recharts", "Supabase"],
-    githubUrl: "https://github.com/your-username/ledger-pulse",
-    liveUrl: "https://ledger-pulse.vercel.app",
-    featuredImage: "/images/ledger-pulse.png",
-    gridSpan: "featured",
-    category: "Full-Stack",
+    repoUrl: "https://github.com/CodeCrusher123",
+    span: "wide",
+    featured: true,
+    highlights: [
+      "PostgreSQL schema with Row Level Security across accounts, categories, and transactions",
+      "Integer-cent storage to avoid floating-point rounding drift",
+    ],
+  },
+  {
+    id: "github-repo-finder",
+    title: "GitHub Repository Finder",
+    tagline: "Debounced GitHub search with serverless token proxying",
+    description:
+      "Search and filter public repositories by language, stars, and forks with instant cancellation of stale network requests.",
+    techStack: ["React", "TypeScript", "Vercel Functions", "CSS3"],
+    repoUrl: "https://github.com/CodeCrusher123/github-repo-finder",
+    liveUrl: "https://github-repo-finder-dun.vercel.app/",
+    span: "standard",
   },
   {
     id: "weather-dashboard",
-    title: "Daily Metrics",
+    title: "Weather Dashboard 2.0",
+    tagline: "Geocoded forecasts with hourly temperature and rain charts",
     description:
-      "Real-time weather monitoring app featuring 24-hour temperature and precipitation trend charts with flash-free dark mode.",
-    techStack: ["React", "TypeScript", "Zustand", "Recharts", "Open-Meteo API"],
-    githubUrl: "https://github.com/your-username/weather-dashboard",
-    liveUrl: "https://weather-dashboard.vercel.app",
-    featuredImage: "/images/weather.png",
-    gridSpan: "wide",
-    category: "React & TS",
+      "Location-based weather explorer featuring persistent dark/light themes and responsive Recharts visualizations.",
+    techStack: ["React", "TypeScript", "Recharts", "REST API"],
+    repoUrl:
+      "https://github.com/CodeCrusher123/zustand-react-weather-dashboard",
+    liveUrl: "https://zustand-react-weather-dashboard.vercel.app/",
+    span: "standard",
   },
   {
-    id: "repo-finder",
-    title: "GitHub Repo Finder",
+    id: "tech-store",
+    title: "TechStore",
+    tagline: "E-commerce storefront with persistent cart and theme state",
     description:
-      "Explore and filter public GitHub repositories with custom client-side pagination and star/fork sorting using React useReducer.",
-    techStack: ["React", "TypeScript", "GitHub REST API", "CSS Modules"],
-    githubUrl: "https://github.com/your-username/repo-finder",
-    liveUrl: "https://repo-finder.vercel.app",
-    featuredImage: "/images/repo-finder.png",
-    gridSpan: "tall",
-    category: "React & TS",
-  },
-  {
-    id: "cli-notes-manager",
-    title: "CLI Notes Manager",
-    description:
-      "Lightweight Node.js CLI tool for managing notes locally with atomic JSON file reads/writes and interactive deletion.",
-    techStack: ["Node.js", "TypeScript", "readline", "fs/promises"],
-    githubUrl: "https://github.com/your-username/cli-notes-manager",
-    gridSpan: "standard",
-    category: "Node & CLI",
-  },
-  {
-    id: "techstore",
-    title: "TechStore v1.0",
-    description:
-      "Lightweight Node.js CLI tool for managing notes locally with atomic JSON file reads/writes and interactive deletion.",
-    techStack: ["Node.js", "TypeScript", "readline", "fs/promises"],
-    githubUrl: "https://github.com/your-username/cli-notes-manager",
-    gridSpan: "standard",
-    category: "Node & CLI",
+      "Product catalog and cart workflow powered by React Context, custom localStorage hooks, and modal auth state.",
+    techStack: ["React", "JavaScript", "Context API", "CSS3"],
+    repoUrl: "https://github.com/CodeCrusher123/techstore",
+    liveUrl: "https://techstore-one-vert.vercel.app/",
+    span: "standard",
   },
 ];

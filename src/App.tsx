@@ -17,7 +17,7 @@ function App() {
           <h2>About Section</h2>
         </section>
 
-        <section id="tech-stack" style={{ minHeight: "100vh" }}>
+        <section id="skills" style={{ minHeight: "100vh" }}>
           <h2>Tech Stack Section</h2>
         </section>
 
