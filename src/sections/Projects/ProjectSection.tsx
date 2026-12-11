@@ -1,5 +1,7 @@
-import { motion } from "motion/react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { PROJECTS, type Project } from "../../data/projectData";
+import { X } from "lucide-react";
 import "../../styles/ProjectSection.css";
 
 const cardVariants = {
@@ -16,10 +18,11 @@ const cardVariants = {
 };
 
 export function ProjectsSection() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   return (
     <section
       id="work"
-      className="section projects-section"
+      className="projects-section"
       aria-labelledby="projects-heading"
     >
       <div className="projects-section__container">
@@ -35,13 +38,18 @@ export function ProjectsSection() {
             <motion.article
               key={project.id}
               className={`bento-card bento-card--${project.span}`}
+              layoutId={`project-${project.id}`}
+              onClick={() => setSelectedProject(project)}
               custom={index}
               variants={cardVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.15 }}
             >
-              <div className="bento-card__media">
+              <motion.div
+                layoutId={`project-image-${project.id}`}
+                className="bento-card__media"
+              >
                 {project.imageUrl ? (
                   <img
                     src={project.imageUrl}
@@ -53,7 +61,7 @@ export function ProjectsSection() {
                     <span>{project.title}</span>
                   </div>
                 )}
-              </div>
+              </motion.div>
 
               <div className="bento-card__body">
                 <div className="bento-card__top">
@@ -104,6 +112,55 @@ export function ProjectsSection() {
             </motion.article>
           ))}
         </div>
+        <AnimatePresence>
+          {selectedProject && (
+            <motion.div
+              className="project-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
+            >
+              <motion.article
+                layoutId={`project-${selectedProject.id}`}
+                className="project-expanded"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  className="project-expanded__close"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close project details"
+                  title="CLose project"
+                >
+                  <span aria-hidden="true">
+                    <X strokeWidth={5} size={18} />
+                  </span>
+                </button>
+
+                {/* Expanded project image */}
+                {selectedProject.imageUrl && (
+                  <motion.div
+                    layoutId={`project-image-${selectedProject.id}`}
+                    className="project-expanded__media"
+                  >
+                    <img
+                      src={selectedProject.imageUrl}
+                      alt={
+                        selectedProject.imageAlt ??
+                        `${selectedProject.title} preview`
+                      }
+                    />
+                  </motion.div>
+                )}
+
+                <h2>{selectedProject.title}</h2>
+                <p>{selectedProject.tagline}</p>
+                <p>{selectedProject.description}</p>
+                <p>{selectedProject.highlights}</p>
+              </motion.article>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
