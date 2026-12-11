@@ -11,6 +11,8 @@ export interface Project {
   span: BentoSpan;
   featured?: boolean;
   highlights?: string[];
+  imageUrl: string;
+  imageAlt: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -28,6 +30,8 @@ export const PROJECTS: Project[] = [
       "PostgreSQL schema with Row Level Security across accounts, categories, and transactions",
       "Integer-cent storage to avoid floating-point rounding drift",
     ],
+    imageUrl: "/project-screenshots/ledgerpulse.png",
+    imageAlt: "LedgerPulse app interface",
   },
   {
     id: "github-repo-finder",
@@ -39,6 +43,8 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/CodeCrusher123/github-repo-finder",
     liveUrl: "https://github-repo-finder-dun.vercel.app/",
     span: "standard",
+    imageUrl: "/project-screenshots/ResultPage.png",
+    imageAlt: "GitHub Repository Finder app interface",
   },
   {
     id: "weather-dashboard",
@@ -51,6 +57,8 @@ export const PROJECTS: Project[] = [
       "https://github.com/CodeCrusher123/zustand-react-weather-dashboard",
     liveUrl: "https://zustand-react-weather-dashboard.vercel.app/",
     span: "standard",
+    imageUrl: "/project-screenshots/weatherdashboard.png",
+    imageAlt: "Weather Dashboard 2.0 app interface",
   },
   {
     id: "tech-store",
@@ -62,5 +70,7 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/CodeCrusher123/techstore",
     liveUrl: "https://techstore-one-vert.vercel.app/",
     span: "standard",
+    imageUrl: "/project-screenshots/techstore.png",
+    imageAlt: "TechStore app interface",
   },
 ];
