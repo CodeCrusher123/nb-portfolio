@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { PROJECTS, type Project } from "../../data/projectData";
 import { X } from "lucide-react";
@@ -19,6 +19,17 @@ const cardVariants = {
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+
+    if (selectedProject) {
+      document.body.style.overflow = "hidden";
+    }
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedProject]);
   return (
     <section
       id="work"
@@ -153,10 +164,55 @@ export function ProjectsSection() {
                   </motion.div>
                 )}
 
-                <h2>{selectedProject.title}</h2>
-                <p>{selectedProject.tagline}</p>
-                <p>{selectedProject.description}</p>
-                <p>{selectedProject.highlights}</p>
+                <div className="project-expanded__content">
+                  <h2 className="project-expanded__title">
+                    {selectedProject.title}
+                  </h2>
+                  <p className="project-expanded__tagline">
+                    {selectedProject.tagline}
+                  </p>
+                  <p className="project-expanded__description">
+                    {selectedProject.description}
+                  </p>
+                  <ul className="project-expanded__highlights bento-card__highlights">
+                    {selectedProject.highlights?.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+
+                  <ul
+                    className="bento-card__tags"
+                    aria-label="Technologies used"
+                  >
+                    {selectedProject.techStack.map((tech) => (
+                      <li key={tech} className="bento-card__tag">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="project-expanded__links">
+                    <a
+                      href={selectedProject.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-expanded__link"
+                    >
+                      Source Code
+                    </a>
+
+                    {selectedProject.liveUrl && (
+                      <a
+                        href={selectedProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-expanded__link project-expanded__link--primary"
+                      >
+                        Live Demo
+                      </a>
+                    )}
+                  </div>
+                </div>
               </motion.article>
             </motion.div>
           )}

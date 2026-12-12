@@ -217,14 +217,114 @@
 }
 
 .project-expanded {
-  width: min(800px, 100%);
+  width: min(1000px, 100%);
   max-height: 85vh;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 154, 98, 0.55) transparent;
   padding: 32px;
   border-radius: 20px;
   background: #171717;
   color: white;
   position: relative;
+  display: flex;
+  gap: 32px;
+  align-items: stretch;
+}
+
+/* Expanded Project Media*/
+
+.project-expanded__media {
+  flex: 0 0 50%;
+  align-items: flex-start;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.project-expanded__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Expanded Project Content */
+
+.project-expanded__content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  row-gap: 1.5rem;
+}
+
+.project-expanded__title {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f3f4f6;
+  margin: 0 0 0.5rem;
+}
+
+.project-expanded__tagline {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #d49a62;
+  margin: 0 0 1.25rem;
+}
+
+.project-expanded__description {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #b0b5bf;
+  margin: 0 0 1.5rem;
+  max-width: 75ch;
+}
+
+.project-expanded__highlights {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #d1d5db;
+}
+
+.project-expanded__links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: auto;
+}
+
+.project-expanded__link {
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.5rem;
+  color: #e5e7eb;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.peoject-expanded__link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.project-expanded__link--primary {
+  background-color: #d49a62;
+  border-color: #d49a62;
+  color: #101113;
+  font-weight: 600;
+}
+
+.project-expanded__link--primary:hover {
+  background-color: #e0aa75;
 }
 
 .project-expanded__close {
@@ -267,19 +367,4 @@
 
 .project-expanded__close:active {
   transform: scale(0.92);
-}
-
-.project-expanded__media {
-  width: 100%;
-  height: 280px;
-  overflow: hidden;
-  border-radius: 14px;
-  margin-bottom: 28px;
-}
-
-.project-expanded__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
