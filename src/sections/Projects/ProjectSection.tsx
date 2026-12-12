@@ -1,8 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { PROJECTS, type Project } from "../../data/projectData";
 import { X } from "lucide-react";
 import "../../styles/ProjectSection.css";
+import {
+  subscribeToDesktop,
+  getDesktopSnapshot,
+  getServerDesktopSnapshot,
+} from "../../App";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -19,6 +24,19 @@ const cardVariants = {
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const isDesktop = useSyncExternalStore(
+    subscribeToDesktop,
+    getDesktopSnapshot,
+    getServerDesktopSnapshot,
+  );
+
+  useEffect(() => {
+    if (!isDesktop) {
+      setSelectedProject(null);
+    }
+  }, [isDesktop]);
+
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
 
@@ -50,7 +68,9 @@ export function ProjectsSection() {
               key={project.id}
               className={`bento-card bento-card--${project.span}`}
               layoutId={`project-${project.id}`}
-              onClick={() => setSelectedProject(project)}
+              onClick={() => {
+                if (isDesktop) setSelectedProject(project);
+              }}
               custom={index}
               variants={cardVariants}
               initial="hidden"
@@ -124,7 +144,7 @@ export function ProjectsSection() {
           ))}
         </div>
         <AnimatePresence>
-          {selectedProject && (
+          {isDesktop && selectedProject && (
             <motion.div
               className="project-overlay"
               initial={{ opacity: 0 }}
@@ -165,38 +185,46 @@ export function ProjectsSection() {
                 )}
 
                 <div className="project-expanded__content">
-                  <h2 className="project-expanded__title">
-                    {selectedProject.title}
-                  </h2>
-                  <p className="project-expanded__tagline">
-                    {selectedProject.tagline}
-                  </p>
-                  <p className="project-expanded__description">
+                  <div className="project-expanded__top bento-card__top">
+                    <h2 className="project-expanded__title bento-card__title">
+                      {selectedProject.title}
+                    </h2>
+                    <p className="project-expanded__tagline bento-card__tagline">
+                      {selectedProject.tagline}
+                    </p>
+                  </div>
+                  <p className="project-expanded__description bento-card__description">
                     {selectedProject.description}
                   </p>
-                  <ul className="project-expanded__highlights bento-card__highlights">
-                    {selectedProject.highlights?.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
+                  {selectedProject.highlights &&
+                    selectedProject.highlights.length > 0 && (
+                      <ul className="project-expanded__highlights bento-card__highlights">
+                        {selectedProject.highlights.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
 
                   <ul
-                    className="bento-card__tags"
+                    className="project-expanded__tags bento-card__tags"
                     aria-label="Technologies used"
                   >
                     {selectedProject.techStack.map((tech) => (
-                      <li key={tech} className="bento-card__tag">
+                      <li
+                        key={tech}
+                        className="project-expanded__tag bento-card__tag"
+                      >
                         {tech}
                       </li>
                     ))}
                   </ul>
 
-                  <div className="project-expanded__links">
+                  <div className="project-expanded__links bento-card__links">
                     <a
                       href={selectedProject.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="project-expanded__link"
+                      className="project-expanded__link bento-card__link"
                     >
                       Source Code
                     </a>
@@ -206,7 +234,7 @@ export function ProjectsSection() {
                         href={selectedProject.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="project-expanded__link project-expanded__link--primary"
+                        className="bento-card__link bento-card__link--primary"
                       >
                         Live Demo
                       </a>
