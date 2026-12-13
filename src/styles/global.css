@@ -2,7 +2,7 @@
 
 @import "./variables.css";
 
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -10,13 +10,48 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--text-primary);
   font-family: "Inter", sans-serif;
   min-width: 320px;
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* glows */
+body::before {
+  background:
+    radial-gradient(
+      60vmax 45vmax at 85% 0%,
+      rgb(212 154 98 / 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      50vmax 40vmax at 0% 100%,
+      rgb(180 100 40 / 0.16),
+      transparent 70%
+    );
+}
+
+/* ripple rings */
+body::after {
+  background: repeating-radial-gradient(
+    circle at 85% 0%,
+    transparent 0 58px,
+    rgb(212 154 98 / 0.12) 59px 60px,
+    transparent 61px 64px
+  );
+  mask-image: radial-gradient(circle at 85% 0%, black, transparent 75%);
 }
 
 button,
@@ -54,7 +89,6 @@ img {
   padding-block: var(--section-gap);
   scroll-margin-top: 5rem;
 }
-
 
 @media (max-width: 768px) {
   :root {

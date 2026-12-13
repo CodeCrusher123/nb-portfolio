@@ -4,7 +4,6 @@
 
 .projects-section {
   padding: 140px var(--page-padding) var(--section-gap);
-  background-color: #101113;
   color: #f3f4f6;
 }
 
@@ -56,13 +55,10 @@
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 1rem;
   overflow: hidden;
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
+  transition: border-color 0.25s ease;
 }
 
 .bento-card:hover {
-  transform: translateY(-4px);
   border-color: rgba(212, 154, 98, 0.45);
 }
 
@@ -215,11 +211,20 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 24px;
   background: rgb(0 0 0 / 65%);
   backdrop-filter: blur(10px);
+}
+
+/* Wrapper*/
+
+.project-wrapper {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
 }
 
 /* Expanded Container */
@@ -269,40 +274,33 @@
 
 .project-expanded__close {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 16px;
+  right: 16px;
   z-index: 2;
-
   display: grid;
   place-items: center;
-
-  width: 42px;
-  height: 42px;
-  padding: 0;
-
-  border: 1px solid rgb(255 255 255 / 12%);
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 50%;
-
-  background: rgb(255 255 255 / 6%);
-  color: white;
-
-  cursor: pointer;
-
+  background: rgb(255 255 255 / 0.05);
+  color: #a1a7b3;
   transition:
-    background 0.25s ease,
-    transform 0.3s ease,
-    border-color 0.25s ease;
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .project-expanded__close:hover {
-  background: rgb(255 255 255 / 14%);
-  border-color: rgb(255 255 255 / 30%);
-  transform: rotate(90deg);
+  color: #d49a62;
+  background: rgb(212 154 98 / 0.12);
+  border-color: rgb(212 154 98 / 0.45);
 }
 
 .project-expanded__close:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 4px;
+  outline: 2px solid #d49a62;
+  outline-offset: 3px;
 }
 
 .project-expanded__close:active {

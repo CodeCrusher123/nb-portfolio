@@ -1,47 +1,17 @@
 import { useState, useEffect, useSyncExternalStore } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import { PROJECTS, type Project } from "../../data/projectData";
-import { X } from "lucide-react";
+import { Minimize2 } from "lucide-react";
 import "../../styles/ProjectSection.css";
 import {
   subscribeToDesktop,
   getDesktopSnapshot,
   getServerDesktopSnapshot,
 } from "../../App";
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (index: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      delay: index * 0.08,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  }),
-};
-
-const contentVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.35,
-      ease: [0.25, 0.1, 0.25, 1] as const,
-      staggerChildren: 0.07,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: { opacity: 1, y: 0 },
-};
+import { motion, AnimatePresence } from "motion/react";
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeId, setActiveId] = useState<Project["id"] | null>(null);
 
   const isDesktop = useSyncExternalStore(
     subscribeToDesktop,
@@ -66,6 +36,7 @@ export function ProjectsSection() {
       document.body.style.overflow = previousOverflow;
     };
   }, [selectedProject]);
+
   return (
     <section
       id="work"
@@ -81,30 +52,22 @@ export function ProjectsSection() {
         </header>
 
         <div className="bento-grid">
-          {PROJECTS.map((project: Project, index: number) => (
+          {PROJECTS.map((project: Project) => (
             <motion.article
               key={project.id}
               className={`bento-card bento-card--${project.span}`}
-              layoutId={`project-${project.id}`}
               onClick={() => {
                 if (isDesktop) setSelectedProject(project);
+                setActiveId(project.id);
               }}
-              custom={index}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
+              layoutId={`project-${project.id}`}
               transition={{
-                layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+                layout: { type: "spring", bounce: 0.15, visualDuration: 0.3 },
               }}
+              whileHover={{ y: -4 }}
+              style={project.id === activeId ? { zIndex: 1 } : { zIndex: 0 }}
             >
-              <motion.div
-                layoutId={`project-image-${project.id}`}
-                className="bento-card__media"
-                transition={{
-                  layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
-                }}
-              >
+              <div className="bento-card__media">
                 {project.imageUrl ? (
                   <img
                     src={project.imageUrl}
@@ -116,7 +79,7 @@ export function ProjectsSection() {
                     <span>{project.title}</span>
                   </div>
                 )}
-              </motion.div>
+              </div>
 
               <div className="bento-card__body">
                 <div className="bento-card__top">
@@ -148,6 +111,7 @@ export function ProjectsSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bento-card__link"
+                    onClick={(e) => e.stopPropagation()}
                   >
                     Source Code
                   </a>
@@ -158,6 +122,7 @@ export function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="bento-card__link bento-card__link--primary"
+                      onClick={(e) => e.stopPropagation()}
                     >
                       Live Demo
                     </a>
@@ -167,44 +132,48 @@ export function ProjectsSection() {
             </motion.article>
           ))}
         </div>
+
         <AnimatePresence>
           {isDesktop && selectedProject && (
             <motion.div
+              key="backdrop"
               className="project-overlay"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.15 } }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            ></motion.div>
+          )}
+        </AnimatePresence>
+
+        {isDesktop && selectedProject && (
+          <>
+            <div
+              className="project-wrapper"
               onClick={() => setSelectedProject(null)}
             >
               <motion.article
-                layoutId={`project-${selectedProject.id}`}
                 className="project-expanded"
                 onClick={(e) => e.stopPropagation()}
+                layoutId={`project-${selectedProject.id}`}
                 transition={{
-                  layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+                  layout: { type: "spring", bounce: 0.15, visualDuration: 0.3 },
                 }}
-                exit={{ opacity: 0, transition: { duration: 0.12 } }}
               >
                 <button
+                  type="button"
                   className="project-expanded__close"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close project details"
                   title="Close project"
                 >
                   <span aria-hidden="true">
-                    <X strokeWidth={5} size={18} />
+                    <Minimize2 strokeWidth={2.25} size={18} />
                   </span>
                 </button>
 
-                {/* Expanded project image */}
                 {selectedProject.imageUrl && (
-                  <motion.div
-                    layoutId={`project-image-${selectedProject.id}`}
-                    className="project-expanded__media"
-                    transition={{
-                      layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
-                    }}
-                  >
+                  <div className="project-expanded__media">
                     <img
                       src={selectedProject.imageUrl}
                       alt={
@@ -212,47 +181,33 @@ export function ProjectsSection() {
                         `${selectedProject.title} preview`
                       }
                     />
-                  </motion.div>
+                  </div>
                 )}
 
-                <motion.div
-                  className="project-expanded__content"
-                  variants={contentVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                >
-                  <motion.div
-                    className="project-expanded__top bento-card__top"
-                    variants={itemVariants}
-                  >
-                    <motion.h2 className="project-expanded__title bento-card__title">
+                <div className="project-expanded__content">
+                  <div className="project-expanded__top bento-card__top">
+                    <h2 className="project-expanded__title bento-card__title">
                       {selectedProject.title}
-                    </motion.h2>
-                    <motion.p className="project-expanded__tagline bento-card__tagline">
+                    </h2>
+                    <p className="project-expanded__tagline bento-card__tagline">
                       {selectedProject.tagline}
-                    </motion.p>
-                  </motion.div>
-                  <motion.p
-                    className="project-expanded__description bento-card__description"
-                    variants={itemVariants}
-                  >
+                    </p>
+                  </div>
+
+                  <p className="project-expanded__description bento-card__description">
                     {selectedProject.description}
-                  </motion.p>
+                  </p>
+
                   {selectedProject.highlights &&
                     selectedProject.highlights.length > 0 && (
-                      <motion.ul
-                        className="project-expanded__highlights bento-card__highlights"
-                        variants={itemVariants}
-                      >
+                      <ul className="project-expanded__highlights bento-card__highlights">
                         {selectedProject.highlights.map((item) => (
                           <li key={item}>{item}</li>
                         ))}
-                      </motion.ul>
+                      </ul>
                     )}
 
-                  <motion.ul
-                    variants={itemVariants}
+                  <ul
                     className="project-expanded__tags bento-card__tags"
                     aria-label="Technologies used"
                   >
@@ -264,12 +219,9 @@ export function ProjectsSection() {
                         {tech}
                       </li>
                     ))}
-                  </motion.ul>
+                  </ul>
 
-                  <motion.div
-                    className="project-expanded__links bento-card__links"
-                    variants={itemVariants}
-                  >
+                  <div className="project-expanded__links bento-card__links">
                     <a
                       href={selectedProject.repoUrl}
                       target="_blank"
@@ -289,12 +241,12 @@ export function ProjectsSection() {
                         Live Demo
                       </a>
                     )}
-                  </motion.div>
-                </motion.div>
+                  </div>
+                </div>
               </motion.article>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );
