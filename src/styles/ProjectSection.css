@@ -245,6 +245,7 @@
   flex: 0 0 50%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  align-self: flex-start;
 }
 
 .project-expanded__media img {

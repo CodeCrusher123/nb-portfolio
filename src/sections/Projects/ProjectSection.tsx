@@ -22,6 +22,24 @@ const cardVariants = {
   }),
 };
 
+const contentVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.35,
+      ease: [0.25, 0.1, 0.25, 1] as const,
+      staggerChildren: 0.07,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0 },
+};
+
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -76,10 +94,16 @@ export function ProjectsSection() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+              }}
             >
               <motion.div
                 layoutId={`project-image-${project.id}`}
                 className="bento-card__media"
+                transition={{
+                  layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+                }}
               >
                 {project.imageUrl ? (
                   <img
@@ -149,19 +173,23 @@ export function ProjectsSection() {
               className="project-overlay"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              exit={{ opacity: 0, transition: { duration: 0.15 } }}
               onClick={() => setSelectedProject(null)}
             >
               <motion.article
                 layoutId={`project-${selectedProject.id}`}
                 className="project-expanded"
                 onClick={(e) => e.stopPropagation()}
+                transition={{
+                  layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+                }}
+                exit={{ opacity: 0, transition: { duration: 0.12 } }}
               >
                 <button
                   className="project-expanded__close"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close project details"
-                  title="CLose project"
+                  title="Close project"
                 >
                   <span aria-hidden="true">
                     <X strokeWidth={5} size={18} />
@@ -173,6 +201,9 @@ export function ProjectsSection() {
                   <motion.div
                     layoutId={`project-image-${selectedProject.id}`}
                     className="project-expanded__media"
+                    transition={{
+                      layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+                    }}
                   >
                     <img
                       src={selectedProject.imageUrl}
@@ -184,28 +215,44 @@ export function ProjectsSection() {
                   </motion.div>
                 )}
 
-                <div className="project-expanded__content">
-                  <div className="project-expanded__top bento-card__top">
-                    <h2 className="project-expanded__title bento-card__title">
+                <motion.div
+                  className="project-expanded__content"
+                  variants={contentVariants}
+                  initial="hidden"
+                  animate="visible"
+                  exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                >
+                  <motion.div
+                    className="project-expanded__top bento-card__top"
+                    variants={itemVariants}
+                  >
+                    <motion.h2 className="project-expanded__title bento-card__title">
                       {selectedProject.title}
-                    </h2>
-                    <p className="project-expanded__tagline bento-card__tagline">
+                    </motion.h2>
+                    <motion.p className="project-expanded__tagline bento-card__tagline">
                       {selectedProject.tagline}
-                    </p>
-                  </div>
-                  <p className="project-expanded__description bento-card__description">
+                    </motion.p>
+                  </motion.div>
+                  <motion.p
+                    className="project-expanded__description bento-card__description"
+                    variants={itemVariants}
+                  >
                     {selectedProject.description}
-                  </p>
+                  </motion.p>
                   {selectedProject.highlights &&
                     selectedProject.highlights.length > 0 && (
-                      <ul className="project-expanded__highlights bento-card__highlights">
+                      <motion.ul
+                        className="project-expanded__highlights bento-card__highlights"
+                        variants={itemVariants}
+                      >
                         {selectedProject.highlights.map((item) => (
                           <li key={item}>{item}</li>
                         ))}
-                      </ul>
+                      </motion.ul>
                     )}
 
-                  <ul
+                  <motion.ul
+                    variants={itemVariants}
                     className="project-expanded__tags bento-card__tags"
                     aria-label="Technologies used"
                   >
@@ -217,9 +264,12 @@ export function ProjectsSection() {
                         {tech}
                       </li>
                     ))}
-                  </ul>
+                  </motion.ul>
 
-                  <div className="project-expanded__links bento-card__links">
+                  <motion.div
+                    className="project-expanded__links bento-card__links"
+                    variants={itemVariants}
+                  >
                     <a
                       href={selectedProject.repoUrl}
                       target="_blank"
@@ -239,8 +289,8 @@ export function ProjectsSection() {
                         Live Demo
                       </a>
                     )}
-                  </div>
-                </div>
+                  </motion.div>
+                </motion.div>
               </motion.article>
             </motion.div>
           )}
