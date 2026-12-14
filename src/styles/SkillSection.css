@@ -1,0 +1,28 @@
+.skills-section {
+  padding: 140px var(--page-padding) var(--section-gap);
+  color: #f3f4f6;
+}
+
+.skills-section-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #2a2d35;
+  border-radius: 16px;
+  background: #15171c;
+}
