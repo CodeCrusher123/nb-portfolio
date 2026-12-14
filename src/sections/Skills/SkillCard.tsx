@@ -1,12 +1,29 @@
 import { type SkillCategory } from "../../data/skills";
+import { motion } from "motion/react";
 
 interface SkillCardProps {
   card: SkillCategory;
+  position: {
+    x: string;
+    scale: number;
+    filter: string;
+    rotateY: number;
+  };
+  style: {
+    zIndex: number;
+  };
+  onClick: () => void;
 }
 
-export function SkillCard({ card }: SkillCardProps) {
+export function SkillCard({ card, position, style, onClick }: SkillCardProps) {
   return (
-    <div className="card-container">
+    <motion.div
+      className="card-container"
+      style={style}
+      animate={position}
+      transition={{ type: "spring", stiffness: 300, damping: 40 }}
+      onClick={onClick}
+    >
       <header className="card-header">
         <h3 className="card-title">{card.shortTitle}</h3>
         <p className="card-subtitle">{card.subtitle}</p>
@@ -23,6 +40,6 @@ export function SkillCard({ card }: SkillCardProps) {
           ))}
         </ul>
       </div>
-    </div>
+    </motion.div>
   );
 }

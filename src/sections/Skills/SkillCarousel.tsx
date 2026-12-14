@@ -1,8 +1,10 @@
 import { skillCategories } from "../../data/skills";
 import { SkillCard } from "./SkillCard";
 import "../../styles/SkillSection.css";
+import { useState } from "react";
 
 export function SkillCarousel() {
+  const [activeIndex, setActiveIndex] = useState<number>(2);
   return (
     <section
       className="skills-section"
@@ -17,9 +19,28 @@ export function SkillCarousel() {
           </h2>
         </header>
         <div className="skills-container">
-          {skillCategories.map((cat) => (
-            <SkillCard card={cat} key={cat.id} />
-          ))}
+          {skillCategories.map((cat, cardIndex) => {
+            const offset = cardIndex - activeIndex;
+            const abs = Math.abs(offset);
+            const position = {
+              x: `${offset * 50}%`,
+              scale: 1 - abs * 0.1,
+              filter: `brightness(${1 - abs * 0.1})`,
+              rotateY: Math.sign(offset) * -25,
+            };
+            const style = {
+              zIndex: 10 - abs,
+            };
+            return (
+              <SkillCard
+                card={cat}
+                key={cat.id}
+                position={position}
+                style={style}
+                onClick={() => setActiveIndex(cardIndex)}
+              />
+            );
+          })}
         </div>
       </article>
     </section>
