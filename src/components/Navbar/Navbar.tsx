@@ -18,11 +18,10 @@ export function Navbar() {
       (entries) =>
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            console.log("Intersecting section:", entry.target.id);
             setActiveSection(entry.target.id);
           }
         }),
-      { threshold: 0.6 },
+      { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
     );
     allSections.forEach((section) => observer.observe(section));
 

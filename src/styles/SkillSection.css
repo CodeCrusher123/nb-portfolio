@@ -1,6 +1,7 @@
 .skills-section {
   padding: 140px var(--page-padding) var(--section-gap);
   color: #f3f4f6;
+  overflow-x: clip;
 }
 
 .skills-section-container {
@@ -13,7 +14,6 @@
   justify-items: center;
   align-items: stretch;
   width: 100%;
-  overflow: hidden;
   padding-block: 48px; /* room for the shadows */
   perspective: 1000px;
 }
@@ -66,4 +66,48 @@
 .card-skill-context {
   color: #5b6072;
   font-size: 0.8rem;
+}
+
+.skills-section-header {
+  margin-bottom: 2.75rem;
+}
+.skills-section-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d49a62;
+}
+
+.skills-section-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .skills-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    padding-left: 10%;
+    padding-right: 10%;
+    perspective: none;
+    scrollbar-width: none;
+    scroll-snap-stop: always;
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .card-container {
+    position: static;
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+    height: auto;
+    cursor: default;
+  }
 }

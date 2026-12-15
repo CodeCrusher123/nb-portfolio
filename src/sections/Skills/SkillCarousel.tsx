@@ -1,10 +1,21 @@
 import { skillCategories } from "../../data/skills";
 import { SkillCard } from "./SkillCard";
 import "../../styles/SkillSection.css";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import {
+  subscribeToDesktop,
+  getDesktopSnapshot,
+  getServerDesktopSnapshot,
+} from "../../App";
 
 export function SkillCarousel() {
   const [activeIndex, setActiveIndex] = useState<number>(2);
+  const isDesktop: boolean = useSyncExternalStore(
+    subscribeToDesktop,
+    getDesktopSnapshot,
+    getServerDesktopSnapshot,
+  );
+
   return (
     <section
       className="skills-section"
@@ -22,22 +33,29 @@ export function SkillCarousel() {
           {skillCategories.map((cat, cardIndex) => {
             const offset = cardIndex - activeIndex;
             const abs = Math.abs(offset);
-            const position = {
-              x: `${offset * 50}%`,
-              scale: 1 - abs * 0.1,
-              filter: `brightness(${1 - abs * 0.1})`,
-              rotateY: Math.sign(offset) * -25,
-            };
-            const style = {
-              zIndex: 10 - abs,
-            };
+            const position = isDesktop
+              ? {
+                  x: `${offset * 50}%`,
+                  scale: 1 - abs * 0.1,
+                  filter: `brightness(${1 - abs * 0.1})`,
+                  rotateY: Math.sign(offset) * -25,
+                }
+              : undefined;
+            const style = isDesktop
+              ? {
+                  zIndex: 10 - abs,
+                }
+              : undefined;
             return (
               <SkillCard
                 card={cat}
                 key={cat.id}
                 position={position}
                 style={style}
-                onClick={() => setActiveIndex(cardIndex)}
+                onClick={
+                  isDesktop ? () => setActiveIndex(cardIndex) : undefined
+                }
+                isDesktop={isDesktop}
               />
             );
           })}

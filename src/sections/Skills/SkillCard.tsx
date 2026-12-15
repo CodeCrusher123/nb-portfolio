@@ -3,19 +3,35 @@ import { motion } from "motion/react";
 
 interface SkillCardProps {
   card: SkillCategory;
-  position: {
+  position?: {
     x: string;
     scale: number;
     filter: string;
     rotateY: number;
   };
-  style: {
+  style?: {
     zIndex: number;
   };
-  onClick: () => void;
+  onClick?: () => void;
+  isDesktop: boolean;
 }
 
-export function SkillCard({ card, position, style, onClick }: SkillCardProps) {
+export function SkillCard({
+  card,
+  position,
+  style,
+  onClick,
+  isDesktop,
+}: SkillCardProps) {
+  const mobileProps = isDesktop
+    ? {}
+    : {
+        initial: { opacity: 0, y: 24 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.3 },
+        whileTap: { scale: 0.97 },
+      };
+
   return (
     <motion.div
       className="card-container"
@@ -23,6 +39,7 @@ export function SkillCard({ card, position, style, onClick }: SkillCardProps) {
       animate={position}
       transition={{ type: "spring", stiffness: 300, damping: 40 }}
       onClick={onClick}
+      {...mobileProps}
     >
       <header className="card-header">
         <h3 className="card-title">{card.shortTitle}</h3>
