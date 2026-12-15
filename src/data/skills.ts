@@ -18,44 +18,26 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: "core-frontend",
-    title: "Core Frontend",
-    shortTitle: "Frontend",
-    subtitle: "Type-safe component architecture and modern browser APIs",
-    skills: [
-      {
-        name: "React",
-        context: "Custom hooks, composition, lifecycle control",
-      },
-      {
-        name: "TypeScript",
-        context: "Strict typing, discriminated unions, generics",
-      },
-      {
-        name: "JavaScript (ES6+)",
-        context: "Closures, async/await, array transformations",
-      },
-      { name: "HTML5", context: "Semantic markup & accessible structure" },
-    ],
-  },
-  {
     id: "state-data",
     title: "State & Data Flow",
     shortTitle: "State",
-    subtitle: "Predictable client state and resilient API integration",
+    subtitle: "Client-side state, API calls and data display",
     skills: [
-      { name: "Zustand", context: "Typed stores & localStorage persistence" },
+      {
+        name: "Zustand",
+        context: "Typed stores with localStorage persistence",
+      },
       {
         name: "Context & Reducers",
-        context: "Normalized state & complex UI transitions",
+        context: "useReducer for multi-step UI state",
       },
       {
         name: "REST APIs",
-        context: "Fetch, AbortController cancellation, error states",
+        context: "Fetch with AbortController cancellation and error states",
       },
       {
         name: "Recharts",
-        context: "Interactive financial & weather visualizations",
+        context: "Charts for financial and weather data",
       },
     ],
   },
@@ -63,7 +45,7 @@ export const skillCategories: SkillCategory[] = [
     id: "styling-motion",
     title: "Styling & Motion",
     shortTitle: "Styling",
-    subtitle: "Hand-crafted responsive layouts and GPU-friendly choreography",
+    subtitle: "Responsive layouts in plain CSS, animated with Motion",
     skills: [
       {
         name: "CSS3",
@@ -71,42 +53,65 @@ export const skillCategories: SkillCategory[] = [
       },
       {
         name: "Motion",
-        context: "Layout transitions, AnimatePresence, scroll reveals",
+        context: "Layout animations, AnimatePresence, whileInView reveals",
       },
       {
         name: "Responsive Design",
-        context: "Mobile-first fluid typography & viewports",
+        context: "Mobile-first layouts, fluid type, matchMedia-based behaviour",
       },
+    ],
+  },
+  {
+    id: "core-frontend",
+    title: "Core Frontend",
+    shortTitle: "Frontend",
+    subtitle: "React interfaces written in TypeScript",
+    skills: [
+      {
+        name: "React",
+        context: "Custom hooks, component composition, effects",
+      },
+      {
+        name: "TypeScript",
+        context: "Strict mode, discriminated unions, generics",
+      },
+      {
+        name: "JavaScript (ES6+)",
+        context: "Closures, async/await, map/filter/reduce",
+      },
+      { name: "HTML5", context: "Semantic elements and accessible structure" },
     ],
   },
   {
     id: "tooling",
     title: "Tooling & Deployment",
     shortTitle: "Tooling",
-    subtitle: "Build pipelines, version control, and edge proxies",
+    subtitle: "Builds, version control and deployment",
     skills: [
-      { name: "Vite", context: "Fast dev server & production bundling" },
+      { name: "Vite", context: "Dev server and production builds" },
       {
         name: "Git & GitHub",
-        context: "Feature branching & clean commit history",
+        context: "Feature branches and readable commit history",
       },
-      { name: "Vercel", context: "CI/CD deployments & serverless API proxies" },
+      {
+        name: "Vercel",
+        context: "Git-based deploys and a serverless API proxy",
+      },
     ],
   },
   {
     id: "exploring",
     title: "Backend Basics & Exploring",
     shortTitle: "Backend",
-    subtitle:
-      "Foundational server and database work powering full-stack projects",
+    subtitle: "Supabase and Node.js, as used in my full-stack projects",
     skills: [
       {
         name: "Supabase & PostgreSQL",
-        context: "Relational schemas, Auth & RLS policies",
+        context: "Relational schemas, Auth and RLS policies",
       },
       {
         name: "Node.js",
-        context: "File system utilities & serverless handlers",
+        context: "File system scripts and serverless handlers",
       },
     ],
   },

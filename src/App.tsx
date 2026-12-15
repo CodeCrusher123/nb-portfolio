@@ -2,6 +2,7 @@ import { Navbar } from "./components/Navbar/Navbar";
 import { HeroSection } from "./sections/Hero/HeroSection";
 import { ProjectsSection } from "./sections/Projects/ProjectSection";
 import { SkillCarousel } from "./sections/Skills/SkillCarousel";
+import { AboutSection } from "./sections/About/AboutSection";
 
 const DESKTOP_QUERY = "(min-width: 901px)";
 
@@ -33,9 +34,7 @@ function App() {
 
         <ProjectsSection />
 
-        <section id="about" style={{ minHeight: "100vh" }}>
-          <h2>About Section</h2>
-        </section>
+        <AboutSection />
 
         <SkillCarousel />
 

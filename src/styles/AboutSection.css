@@ -1,0 +1,180 @@
+/* ==========================================================================
+   About Section — Graphite & Copper Theme
+   ========================================================================== */
+
+.about-section {
+  padding: 140px var(--page-padding) var(--section-gap);
+  color: var(--text-primary, #f3f4f6);
+}
+
+.about-section-container {
+  max-width: 680px; /* Matches comfortable reading width without awkward empty columns */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.about-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.about-section-eyebrow {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-copper, #d49a62);
+}
+
+.about-section-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.about-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.about-section-paragraph {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-secondary, #a1a1aa);
+}
+
+.about-section-paragraph:first-child {
+  color: var(--text-primary, #f3f4f6);
+  font-size: 1.125rem;
+}
+
+/* Subtle divider + inline note instead of a heavy full-width box */
+.about-section-hobby {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+}
+
+.about-section-hobby-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary, #a1a1aa);
+}
+
+.about-section-hobby-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--accent-copper, #d49a62);
+  text-decoration: none;
+}
+
+.about-section-hobby-link:hover {
+  color: #e3b07e;
+}
+
+.about-section-hobby-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #a1a1aa);
+}
+
+.about-section-hobby-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent-copper, #d49a62);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.about-section-hobby-link:hover {
+  color: #e3b07e;
+}
+
+.about-section-hobby-link:focus-visible {
+  outline: 2px solid var(--accent-copper, #d49a62);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.about-section-hobby-arrow {
+  display: inline-block;
+  font-size: 0.95em;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-section-hobby-link:hover .about-section-hobby-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* --------------------------------------------------------------------------
+   Right Column: Narrative Paragraphs
+   -------------------------------------------------------------------------- */
+
+.about-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+  max-width: 64ch;
+}
+
+.about-section-paragraph {
+  margin: 0;
+  font-size: clamp(1rem, 1.15vw, 1.075rem);
+  line-height: 1.78;
+  color: var(--text-secondary, #b4b8c2);
+}
+
+/* Lead paragraph slightly brighter for visual entry */
+.about-section-paragraph:first-child {
+  color: var(--text-primary, #e6e8ec);
+  font-size: clamp(1.0625rem, 1.25vw, 1.15rem);
+  line-height: 1.72;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoint (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .about-section-container {
+    grid-template-columns: 1fr;
+  }
+
+  .about-section-sidebar {
+    position: static;
+    display: contents; /* Lets header appear first, body second, hobby card last */
+  }
+
+  .about-section-header {
+    order: 1;
+  }
+
+  .about-section-body {
+    order: 2;
+    max-width: 100%;
+  }
+
+  .about-section-hobby {
+    order: 3;
+    margin-top: 0.5rem;
+  }
+}
