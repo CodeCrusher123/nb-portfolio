@@ -1,5 +1,5 @@
 /* ==========================================================================
-   About Section — Graphite & Copper Theme
+   About Section — Graphite & Copper
    ========================================================================== */
 
 .about-section {
@@ -8,11 +8,25 @@
 }
 
 .about-section-container {
-  max-width: 680px; /* Matches comfortable reading width without awkward empty columns */
+  max-width: 1120px;
   margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 4rem 5rem;
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   Left Column — sticky so it stays with you while the narrative scrolls
+   -------------------------------------------------------------------------- */
+
+.about-section-sidebar {
+  position: sticky;
+  top: 120px;
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 .about-section-header {
@@ -38,52 +52,46 @@
   letter-spacing: -0.025em;
 }
 
-.about-section-body {
+/* Meta block — quiet, structured, gives the column weight */
+.about-section-meta {
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
+  gap: 0.9rem;
 }
 
-.about-section-paragraph {
+.about-section-meta-row {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.about-section-meta dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary, #6b7280);
+}
+
+.about-section-meta dd {
   margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.75;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   color: var(--text-secondary, #a1a1aa);
 }
 
-.about-section-paragraph:first-child {
-  color: var(--text-primary, #f3f4f6);
-  font-size: 1.125rem;
-}
-
-/* Subtle divider + inline note instead of a heavy full-width box */
+/* Hobby note — stays at the bottom of the sidebar */
 .about-section-hobby {
   padding-top: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 0.75rem;
-}
-
-.about-section-hobby-text {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--text-secondary, #a1a1aa);
-}
-
-.about-section-hobby-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--accent-copper, #d49a62);
-  text-decoration: none;
-}
-
-.about-section-hobby-link:hover {
-  color: #e3b07e;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
 }
 
 .about-section-hobby-text {
@@ -126,7 +134,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Right Column: Narrative Paragraphs
+   Right Column — narrative, capped at a readable measure
    -------------------------------------------------------------------------- */
 
 .about-section-body {
@@ -143,38 +151,99 @@
   color: var(--text-secondary, #b4b8c2);
 }
 
-/* Lead paragraph slightly brighter for visual entry */
 .about-section-paragraph:first-child {
   color: var(--text-primary, #e6e8ec);
   font-size: clamp(1.0625rem, 1.25vw, 1.15rem);
   line-height: 1.72;
 }
 
+.about-section-paragraph:first-child::first-line {
+  color: var(--text-primary, #f3f4f6);
+}
+
+/* Pull-quote — the visual break in the middle of the text */
+.about-section-quote {
+  margin: 0.5rem 0 0;
+  padding: 1.5rem 0 1.5rem 1.5rem;
+  border-left: 2px solid var(--accent-copper, #d49a62);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.about-section-quote p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #a1a1aa);
+}
+
+.about-section-quote p:first-child {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text-primary, #f3f4f6);
+}
+
 /* --------------------------------------------------------------------------
-   Responsive Breakpoint (Tablet & Mobile)
+   Responsive
    -------------------------------------------------------------------------- */
 
+@media (max-width: 1024px) {
+  .about-section-container {
+    gap: 3rem 3.5rem;
+  }
+}
+
 @media (max-width: 860px) {
+  .about-section {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
   .about-section-container {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
   .about-section-sidebar {
     position: static;
-    display: contents; /* Lets header appear first, body second, hobby card last */
+    display: contents; /* header first, body second, hobby last */
   }
 
   .about-section-header {
     order: 1;
   }
 
-  .about-section-body {
+  .about-section-meta {
     order: 2;
+  }
+
+  .about-section-body {
+    order: 3;
     max-width: 100%;
   }
 
   .about-section-hobby {
-    order: 3;
+    order: 4;
     margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-section-meta-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .about-section-quote {
+    padding-left: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-section-hobby-arrow {
+    transition: none;
   }
 }

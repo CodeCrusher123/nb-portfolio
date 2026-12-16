@@ -2,35 +2,46 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
-  max-width: 900px;
+
+  /* Fluid gap: 12px on small phones, scaling up to 32px on desktop */
+  gap: clamp(12px, 4vw, 32px);
+
+  /* Never exceed viewport width minus 24px (12px margin on each side) */
   width: fit-content;
-  padding: 6px 6px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+
+  /* Fluid padding: tighter on mobile, spacious on desktop */
+  padding: clamp(8px, 2vw, 10px) clamp(14px, 3.5vw, 24px);
 
   position: fixed;
-  top: 24px;
+  top: max(16px, env(safe-area-inset-top, 24px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
 
-  background-color: rgba(25, 27, 31, 0.85); /* #191B1F with opacity for blur */
-  backdrop-filter: blur(12px); /* Glassmorphism blur */
-  border: 1px solid var(--border); /* #303238 */
-  border-radius: 9999px; /* Full pill curvature */
-  padding: 10px 24px;
+  background-color: rgba(25, 27, 31, 0.85);
+  -webkit-backdrop-filter: blur(12px); /* Required for iOS Safari */
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
 }
 
 .brand-label {
   font-family: "Space Grotesk", sans-serif;
-  font-size: 20px;
+  /* Scales smoothly from 16px on iPhone SE to 20px on desktop */
+  font-size: clamp(16px, 4vw, 20px);
   font-weight: 700;
   color: var(--primary-text);
   text-decoration: none;
-  transition: color var(--transition-fast); /* 200ms */
+  white-space: nowrap; /* Prevents brand name from breaking into two lines */
+  transition: color var(--transition-fast);
 }
+
 .brand-label:hover {
   color: var(--accent);
 }
+
 .accent-dot {
   color: var(--accent);
   transition: color var(--transition-fast);
@@ -39,31 +50,59 @@
 .brand-label:hover .accent-dot {
   color: var(--accent-hover);
 }
+
 .navlink-container {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  /* Slightly wider gap on desktop, tighter on mobile */
+  gap: clamp(8px, 2.5vw, 16px);
+
+  /* Failsafe for very narrow screens (like iPhone SE) if you have 4+ links */
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
 }
+
+/* Hide scrollbar in Chrome/Safari */
+.navlink-container::-webkit-scrollbar {
+  display: none;
+}
+
 .nav-link {
-  font-size: 14px;
+  /* Scales from 12.5px on iPhone SE to 14px on iPhone 15/16 & Desktop */
+  font-size: clamp(12.5px, 3.2vw, 14px);
   font-weight: 500;
   color: var(--text-secondary);
   text-decoration: none;
+  white-space: nowrap; /* Keeps multi-word links like "About Me" on one line */
+  padding: 4px 2px; /* Increases vertical tap target height for thumbs */
   transition: color var(--transition-fast);
   position: relative;
 }
+
 .nav-link:hover,
 .nav-link.active {
   color: var(--text-primary);
 }
-/* Subtle active indicator dot below the link */
+
 .nav-link.active::after {
   content: "";
   position: absolute;
-  bottom: -4px;
+  bottom: 0px; /* Adjusted for the new vertical padding */
   left: 50%;
   transform: translateX(-50%);
   width: 4px;
   height: 4px;
   background-color: var(--accent);
   border-radius: 50%;
+}
+
+/* Extra-small screen tuning (iPhone SE, 12/13 mini - 375px and below) */
+@media (max-width: 390px) {
+  .navbar-header {
+    width: calc(
+      100vw - 20px
+    ); /* Stretches cleanly edge-to-edge with 10px margin */
+    padding: 8px 14px;
+  }
 }

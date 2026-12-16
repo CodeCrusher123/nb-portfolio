@@ -2,7 +2,9 @@
 
 @import "./variables.css";
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -11,47 +13,21 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none'%3E%3Cg stroke='%23ffffff' stroke-opacity='0.055'%3E%3Cpath d='M120 0A120 120 0 0 1 0 120M80 0A80 80 0 0 1 0 80M40 0A40 40 0 0 1 0 40'/%3E%3Cpath d='M120 0A120 120 0 0 0 240 120M160 0A80 80 0 0 0 240 80M200 0A40 40 0 0 0 240 40'/%3E%3Cpath d='M0 120A120 120 0 0 0 120 240M40 120A80 80 0 0 0 120 200M80 120A40 40 0 0 0 120 160'/%3E%3Cpath d='M120 120A120 120 0 0 1 240 240M120 160A80 80 0 0 1 200 240M120 200A40 40 0 0 1 160 240'/%3E%3C/g%3E%3Cg fill='%23d49a62' fill-opacity='0.2'%3E%3Cpath d='M120 240V200A40 40 0 0 1 160 240Z'/%3E%3Ccircle cx='120' cy='120' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 240px 240px;
 }
 
 body {
-  background-color: var(--bg);
+  position: relative;
+  background-color: transparent;
   color: var(--text-primary);
   font-family: "Inter", sans-serif;
   min-width: 320px;
-}
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* glows */
-body::before {
-  background:
-    radial-gradient(
-      60vmax 45vmax at 85% 0%,
-      rgb(212 154 98 / 0.22),
-      transparent 70%
-    ),
-    radial-gradient(
-      50vmax 40vmax at 0% 100%,
-      rgb(180 100 40 / 0.16),
-      transparent 70%
-    );
-}
-
-/* ripple rings */
-body::after {
-  background: repeating-radial-gradient(
-    circle at 85% 0%,
-    transparent 0 58px,
-    rgb(212 154 98 / 0.12) 59px 60px,
-    transparent 61px 64px
-  );
-  mask-image: radial-gradient(circle at 85% 0%, black, transparent 75%);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 button,
@@ -94,6 +70,9 @@ img {
   :root {
     --page-padding: 20px;
     --section-gap: 64px;
+  }
+  html {
+    background-size: 180px 180px;
   }
 }
 

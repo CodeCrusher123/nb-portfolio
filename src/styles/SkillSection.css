@@ -109,5 +109,6 @@
     scroll-snap-align: center;
     height: auto;
     cursor: default;
+    grid: none;
   }
 }

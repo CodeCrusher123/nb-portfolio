@@ -52,6 +52,22 @@ export function AboutSection() {
             </motion.h2>
           </header>
 
+          {/* NEW — gives the left column something to hold onto */}
+          <motion.dl className="about-section-meta" variants={itemVariants}>
+            <div className="about-section-meta-row">
+              <dt>Focus</dt>
+              <dd>Frontend engineering, comfortable across the stack</dd>
+            </div>
+            <div className="about-section-meta-row">
+              <dt>Stack</dt>
+              <dd>TypeScript, React, Zustand, Supabase</dd>
+            </div>
+            <div className="about-section-meta-row">
+              <dt>Available</dt>
+              <dd>Open to frontend roles</dd>
+            </div>
+          </motion.dl>
+
           <motion.aside className="about-section-hobby" variants={itemVariants}>
             <p className="about-section-hobby-text">{about.hobby.text}</p>
             <a
@@ -78,6 +94,19 @@ export function AboutSection() {
               {paragraph}
             </motion.p>
           ))}
+
+          {/* NEW — pull-quote so the text has a rhythm break */}
+          <motion.blockquote
+            className="about-section-quote"
+            variants={itemVariants}
+          >
+            <p>I learn without tutorials.</p>
+            <p>
+              I read documentation, search for what I don't know, and use AI for
+              syntax and the occasional hint — never to write the project for
+              me.
+            </p>
+          </motion.blockquote>
         </div>
       </motion.article>
     </section>
