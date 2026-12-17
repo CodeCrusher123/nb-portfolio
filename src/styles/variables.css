@@ -1,19 +1,26 @@
 :root {
   /* Backgrounds */
-  --bg: #101113;
-  --surface: #191b1f;
-  --surface-elevated: #25272d;
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-elevated: #1c1c1c;
 
   /* Typography */
-  --text-primary: #f2f0eb;
-  --text-secondary: #92959b;
+  --text-primary: #eeeeee;
+  --text-secondary: #999999;
+  --text-tertiary: #808080;
 
   /* Accent */
-  --accent: #d49a62;
-  --accent-hover: #b77a48;
+  --accent: #b8f23a;
+  --accent-hover: #c8ff4d;
 
   /* Borders */
-  --border: #303238;
+  --border: #2a2a2a;
+
+  /* Cards */
+  --card-bg: linear-gradient(165deg, #1c1c1c, #121212);
+  --card-item-bg: rgb(255 255 255 / 0.04);
+  --card-edge: rgb(255 255 255 / 0.1);
+  --card-shadow: 0 2px 6px rgb(0 0 0 / 0.4), 0 18px 40px -12px rgb(0 0 0 / 0.7);
 
   /* Layout */
   --content-width: 1440px;

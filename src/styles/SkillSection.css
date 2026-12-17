@@ -1,6 +1,6 @@
 .skills-section {
   padding: 140px var(--page-padding) var(--section-gap);
-  color: #f3f4f6;
+  color: var(--text-primary);
   overflow-x: clip;
 }
 
@@ -23,15 +23,13 @@
   width: min(300px, 80vw);
   padding: 28px 24px;
   border-radius: 20px;
-  border: 1px solid #dde3ec;
+  border: 1px solid var(--card-edge);
   border-top: 4px solid var(--accent);
-  background: linear-gradient(165deg, #ffffff, #eef2f7);
-  box-shadow:
-    0 2px 6px rgb(0 0 0 / 0.3),
-    0 18px 40px -12px rgb(0 0 0 / 0.55);
-  color: #171923;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  color: var(--text-primary);
   cursor: pointer;
-  user-select: none; /* stops text highlighting while you swipe */
+  user-select: none;
 }
 
 .card-title {
@@ -40,7 +38,7 @@
 }
 .card-subtitle {
   margin: 6px 0 20px;
-  color: #5b6072;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
@@ -57,14 +55,14 @@
   flex-direction: column;
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgb(0 0 0 / 0.04);
+  background: var(--card-item-bg);
 }
 
 .card-skill-name {
   font-weight: 600;
 }
 .card-skill-context {
-  color: #5b6072;
+  color: var(--text-muted);
   font-size: 0.8rem;
 }
 
@@ -78,7 +76,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #d49a62;
+  color: var(--accent);
 }
 
 .skills-section-title {
@@ -97,8 +95,8 @@
     padding-right: 10%;
     perspective: none;
     scrollbar-width: none;
-    scroll-snap-stop: always;
-    ::-webkit-scrollbar {
+
+    &::-webkit-scrollbar {
       display: none;
     }
   }
@@ -110,5 +108,6 @@
     height: auto;
     cursor: default;
     grid: none;
+    scroll-snap-stop: always;
   }
 }
