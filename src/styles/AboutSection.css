@@ -4,7 +4,7 @@
 
 .about-section {
   padding: 140px var(--page-padding) var(--section-gap);
-  color: var(--text-primary, #f3f4f6);
+  color: var(--text-primary);
 }
 
 .about-section-container {

@@ -3,6 +3,7 @@ import { HeroSection } from "./sections/Hero/HeroSection";
 import { ProjectsSection } from "./sections/Projects/ProjectSection";
 import { SkillCarousel } from "./sections/Skills/SkillCarousel";
 import { AboutSection } from "./sections/About/AboutSection";
+import { ContactSection } from "./sections/Contact/ContactSection";
 
 const DESKTOP_QUERY = "(min-width: 901px)";
 
@@ -38,9 +39,7 @@ function App() {
 
         <SkillCarousel />
 
-        <section id="contact" style={{ minHeight: "100vh" }}>
-          <h2>Contact Section</h2>
-        </section>
+        <ContactSection />
       </main>
     </div>
   );
