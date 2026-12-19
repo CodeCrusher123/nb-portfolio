@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "../../styles/ContactSection.css";
+import { GithubIcon } from "../../icons/GitHubIcon";
+import { LinkedinIcon } from "../../icons/LinkedIn";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -157,19 +159,21 @@ export function ContactSection() {
             <ul className="contact-social-list">
               <li>
                 <a
-                  href="https://github.com/your-handle"
+                  href="https://github.com/CodeCrusher123"
                   target="_blank"
                   rel="noreferrer"
                 >
+                  <GithubIcon />
                   GitHub
                 </a>
               </li>
               <li>
                 <a
-                  href="https://linkedin.com/in/your-handle"
+                  href="https://www.linkedin.com/in/nilakesh-barman/"
                   target="_blank"
                   rel="noreferrer"
                 >
+                  <LinkedinIcon />
                   LinkedIn
                 </a>
               </li>
@@ -185,7 +189,7 @@ export function ContactSection() {
             </ul>
 
             <div className="contact-meta">
-              <p>Tezpur, India (IST / UTC+5:30)</p>
+              <p>Assam, India (IST / UTC+5:30)</p>
               <p>Usually replies within 24 hours.</p>
               <button
                 type="button"

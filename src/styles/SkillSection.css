@@ -91,10 +91,10 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: 1rem;
-    padding-left: 10%;
-    padding-right: 10%;
     perspective: none;
     scrollbar-width: none;
+    align-items: stretch;
+    padding: 2%;
 
     &::-webkit-scrollbar {
       display: none;
@@ -103,10 +103,22 @@
 
   .card-container {
     position: static;
-    flex: 0 0 95%;
+    flex: 0 0 85%;
+    width: auto; /* override min(300px, 80vw) */
+    min-height: 420px; /* the actual fix for "thin" */
     scroll-snap-align: center;
-    height: auto;
-    cursor: default;
     scroll-snap-stop: always;
+    padding: 32px 24px; /* more vertical breathing room */
+    cursor: default;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px) contrast(110%);
+  }
+
+  .card-skills {
+    gap: 12px; /* slightly looser rows */
+  }
+
+  .card-skill-list {
+    padding: 12px 14px;
   }
 }

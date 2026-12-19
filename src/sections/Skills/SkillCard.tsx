@@ -28,7 +28,7 @@ export function SkillCard({
     : {
         initial: { opacity: 0, y: 24 },
         whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.3 },
+        viewport: { once: true, amount: 0.03 },
         whileTap: { scale: 0.97 },
       };
 

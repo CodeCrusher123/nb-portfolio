@@ -171,6 +171,10 @@
   text-decoration: none;
   font-size: 0.9375rem;
   transition: filter 0.2s ease;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-start;
+  align-items: center;
 }
 
 .contact-social-list a:hover {
