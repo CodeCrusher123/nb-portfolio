@@ -104,10 +104,6 @@ img {
 }
 
 @media (max-width: 768px) {
-  :root {
-    --page-padding: 20px;
-    --section-gap: 64px;
-  }
   body::before {
     transform: scale(1.3);
   }

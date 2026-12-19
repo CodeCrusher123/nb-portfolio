@@ -1,5 +1,5 @@
 .skills-section {
-  padding: 140px var(--page-padding) var(--section-gap);
+  padding: var(--section-padding-top) var(--page-padding) var(--section-gap);
   color: var(--text-primary);
   overflow-x: clip;
 }
@@ -22,7 +22,7 @@
   grid-area: 1 / 1;
   width: min(300px, 80vw);
   padding: 28px 24px;
-  border-radius: 20px;
+  border-radius: var(--card-radius);
   border: 1px solid var(--card-edge);
   border-top: 4px solid var(--accent);
   background: var(--card-bg);
@@ -38,7 +38,7 @@
 }
 .card-subtitle {
   margin: 6px 0 20px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.9rem;
 }
 
@@ -62,7 +62,7 @@
   font-weight: 600;
 }
 .card-skill-context {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.8rem;
 }
 
@@ -103,11 +103,10 @@
 
   .card-container {
     position: static;
-    flex: 0 0 80%;
+    flex: 0 0 95%;
     scroll-snap-align: center;
     height: auto;
     cursor: default;
-    grid: none;
     scroll-snap-stop: always;
   }
 }

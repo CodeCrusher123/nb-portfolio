@@ -1,35 +1,41 @@
 .contact-section {
-  padding: 140px var(--page-padding) var(--section-gap);
+  padding: var(--section-padding-top) var(--page-padding) var(--section-gap);
   color: var(--text-primary);
 }
 
-.contact-section-header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.contact-section-container {
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-.contact-section-eyebrow {
-  margin: 0;
-  font-size: 0.8125rem;
+.section-header {
+  margin-bottom: 2.75rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
-.contact-section-title {
+.section-title {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
 }
 
-.contact-section-container {
-  max-width: 36rem;
-  margin: 0 auto;
+.contact-body {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: start;
 }
+
+/* --- Contact Form --- */
 
 .contact-form {
   display: flex;
@@ -37,25 +43,30 @@
   gap: 1.25rem;
 }
 
-.contact-form > div {
+/* Field wrapper */
+.contact-form .form-field {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.contact-form label {
+/* Labels */
+.contact-form .form-field label {
   font-size: 0.875rem;
-  color: var(--text-muted);
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
+/* Inputs & textarea */
 .contact-form input,
 .contact-form textarea {
   width: 100%;
   padding: 0.75rem 1rem;
   font: inherit;
+  font-size: 0.9375rem;
   color: var(--text-primary);
-  background: var(--surface, #141414);
-  border: 1px solid var(--border, #2a2a2a);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
   transition:
     border-color 0.2s ease,
@@ -69,31 +80,33 @@
 
 .contact-form input:hover,
 .contact-form textarea:hover {
-  border-color: var(--text-muted);
+  border-color: var(--text-secondary);
 }
 
 .contact-form input:focus-visible,
 .contact-form textarea:focus-visible {
   outline: none;
-  border-color: var(--accent, #b8f23a);
-  box-shadow: 0 0 0 3px rgb(184 242 58 / 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
-/* Stop browser autofill from painting a light background */
+/* Override browser autofill background */
 .contact-form input:-webkit-autofill {
-  -webkit-text-fill-color: var(--text-primary, #eeeeee);
-  box-shadow: 0 0 0 1000px var(--surface, #141414) inset;
-  caret-color: var(--text-primary, #eeeeee);
+  -webkit-text-fill-color: var(--text-primary);
+  box-shadow: 0 0 0 1000px var(--surface) inset;
+  caret-color: var(--text-primary);
 }
 
+/* Submit button */
 .contact-form button[type="submit"] {
   align-self: flex-start;
   padding: 0.75rem 1.75rem;
   font: inherit;
   font-weight: 600;
-  color: var(--bg, #0a0a0a);
-  background: var(--accent, #b8f23a);
-  border: 1px solid var(--accent, #b8f23a);
+  font-size: 0.9375rem;
+  color: var(--bg);
+  background: var(--accent);
+  border: 1px solid var(--accent);
   border-radius: 0.5rem;
   cursor: pointer;
   transition:
@@ -107,7 +120,7 @@
 }
 
 .contact-form button[type="submit"]:focus-visible {
-  outline: 2px solid var(--text-primary, #eeeeee);
+  outline: 2px solid var(--text-primary);
   outline-offset: 3px;
 }
 
@@ -117,7 +130,7 @@
 }
 
 /* Error message */
-.contact-form [role="alert"] {
+.contact-form .form-error {
   margin: 0;
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
@@ -127,23 +140,115 @@
   border-radius: 0.5rem;
 }
 
-/* Thank-you message */
-.contact-section-container > [role="status"] {
-  margin: 0;
+.contact-social {
+  /* optional: match the dark surface style */
   padding: 1.5rem;
-  text-align: center;
-  color: var(--accent, #b8f23a);
-  background: var(--surface, #141414);
-  border: 1px solid var(--border, #2a2a2a);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
 }
 
-@media (max-width: 600px) {
+.contact-social-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.contact-social-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-social-list a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  transition: filter 0.2s ease;
+}
+
+.contact-social-list a:hover {
+  filter: brightness(1.2);
+}
+
+.contact-lead {
+  margin: 0.75rem 0 0;
+  max-width: 48ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.contact-meta {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.contact-copy-btn {
+  align-self: flex-start;
+  margin-top: 0.6rem;
+  padding: 0.45rem 0.85rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.contact-copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.contact-footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+}
+
+.contact-back-to-top {
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.contact-back-to-top:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
   .contact-section {
-    padding: 4rem 1rem;
+    min-height: 85svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .contact-body {
+    grid-template-columns: 1fr;
   }
 
-  .contact-form button[type="submit"] {
-    align-self: stretch;
+  .contact-success {
+    grid-column: auto;
   }
 }

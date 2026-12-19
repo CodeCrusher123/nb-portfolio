@@ -1,14 +1,14 @@
 /* ==========================================================================
-   About Section — Graphite & Copper
+   About Section — Mono Lime
    ========================================================================== */
 
 .about-section {
-  padding: 140px var(--page-padding) var(--section-gap);
+  padding: var(--section-padding-top) var(--page-padding) var(--section-gap);
   color: var(--text-primary);
 }
 
 .about-section-container {
-  max-width: 1120px;
+  max-width: 1100px;
   margin: 0 auto;
 
   display: grid;
@@ -36,27 +36,26 @@
 }
 
 .about-section-eyebrow {
-  margin: 0;
-  font-size: 0.8125rem;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .about-section-title {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
 }
 
 /* Meta block — quiet, structured, gives the column weight */
 .about-section-meta {
   margin: 0;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -196,12 +195,7 @@
   }
 }
 
-@media (max-width: 860px) {
-  .about-section {
-    padding-top: 100px;
-    padding-bottom: 100px;
-  }
-
+@media (max-width: 900px) {
   .about-section-container {
     grid-template-columns: 1fr;
     gap: 2rem;

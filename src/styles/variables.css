@@ -28,9 +28,26 @@
 
   /* Spacing */
   --section-gap: 100px;
+  --section-padding-top: 140px;
   --card-radius: 20px;
 
   /* Motion */
   --transition-fast: 200ms ease;
   --transition-normal: 300ms ease;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --page-padding: 24px;
+    --section-gap: 72px;
+    --section-padding-top: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-padding: 20px;
+    --section-gap: 64px;
+    --section-padding-top: 88px;
+  }
 }
