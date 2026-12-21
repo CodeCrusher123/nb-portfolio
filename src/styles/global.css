@@ -28,18 +28,15 @@ body::after {
 
 /* ambient lighting: soft mono-lime atmosphere */
 body::before {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--accent) 7%, #0c0f0a) 0%,
-    #0a0c09 45%,
-    #070906 100%
-  );
+  background:
+    linear-gradient(rgb(0 0 0 / 12%), rgb(0 0 0 / 12%)),
+    url("/images/Hero-background.webp") center / cover no-repeat;
 }
 /* texture: grid that fades away */
 body::after {
   background-image:
     linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(
     ellipse 80% 70% at 50% 0%,

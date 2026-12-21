@@ -177,15 +177,6 @@ export function ContactSection() {
                   LinkedIn
                 </a>
               </li>
-              <li>
-                <a
-                  href="https://x.com/your-handle"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  X / Twitter
-                </a>
-              </li>
             </ul>
 
             <div className="contact-meta">

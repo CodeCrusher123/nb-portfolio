@@ -43,7 +43,7 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/CodeCrusher123/github-repo-finder",
     liveUrl: "https://github-repo-finder-dun.vercel.app/",
     span: "standard",
-    imageUrl: "/project-screenshots/ResultPage.png",
+    imageUrl: "/project-screenshots/GithubRepoFinder__Mockup.webp",
     imageAlt: "GitHub Repository Finder app interface",
   },
   {
@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
       "https://github.com/CodeCrusher123/zustand-react-weather-dashboard",
     liveUrl: "https://zustand-react-weather-dashboard.vercel.app/",
     span: "standard",
-    imageUrl: "/project-screenshots/weatherdashboard.png",
+    imageUrl: "/project-screenshots/WeatherDashboard__Mockup.webp",
     imageAlt: "Weather Dashboard 2.0 app interface",
   },
   {
@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/CodeCrusher123/techstore",
     liveUrl: "https://techstore-one-vert.vercel.app/",
     span: "standard",
-    imageUrl: "/project-screenshots/techstore.png",
+    imageUrl: "/project-screenshots/Techstore__Mockup.webp",
     imageAlt: "TechStore app interface",
   },
 ];
