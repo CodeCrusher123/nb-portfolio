@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
       "PostgreSQL schema with Row Level Security across accounts, categories, and transactions",
       "Integer-cent storage to avoid floating-point rounding drift",
     ],
-    imageUrl: "/project-screenshots/ledgerpulse.png",
+    imageUrl: "/project-screenshots/LedgerPulse__Mockup.webp",
     imageAlt: "LedgerPulse app interface",
   },
   {

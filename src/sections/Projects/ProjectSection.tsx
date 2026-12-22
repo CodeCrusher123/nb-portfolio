@@ -89,14 +89,6 @@ export function ProjectsSection() {
 
                 <p className="bento-card__description">{project.description}</p>
 
-                {project.highlights && project.highlights.length > 0 && (
-                  <ul className="bento-card__highlights">
-                    {project.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                )}
-
                 <ul className="bento-card__tags" aria-label="Technologies used">
                   {project.techStack.map((tech) => (
                     <li key={tech} className="bento-card__tag">

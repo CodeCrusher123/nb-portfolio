@@ -60,6 +60,7 @@
 
 .card-skill-name {
   font-weight: 600;
+  color: #fff;
 }
 .card-skill-context {
   color: var(--text-secondary);

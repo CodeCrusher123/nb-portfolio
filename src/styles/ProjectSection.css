@@ -83,7 +83,7 @@
 }
 
 .bento-card--wide .bento-card__media {
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 16 / 9;
 }
 
 .bento-card__media img {
